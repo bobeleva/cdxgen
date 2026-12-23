@@ -508,8 +508,9 @@ Passwords and keystore contents are never written to the BOM.
 key, as in Kubernetes. Each key has its own occurrence
 (`<file>#data.tls.crt`, `<file>#stringData.ca.crt`); `internal:SrcFile` keeps
 the file path and `cdx:crypto:k8sSecretName` the secret's name. `tls.key` is
-never read. A malformed document in a multi-document file does not hide the
-others.
+never read. The items of a `List`, which `kubectl get secrets -o yaml` writes,
+and of a `SecretList` are read like Secrets of their own. A malformed document
+in a multi-document file does not hide the others.
 
 **The Node reader.** It reads PEM bundles with `CERTIFICATE`, `X509 CERTIFICATE`
 and `TRUSTED CERTIFICATE` blocks (the trust and reject purposes of the latter
